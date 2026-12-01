@@ -53,20 +53,20 @@ await client.send.message({
 
 **Ruby, Java, Go, PHP and C#** have official SDKs with the same resources; use them instead of hand-rolled HTTP. Ruby (`gem "trycourier"`): `Courier::Client.new`, then `.send_.message(message: {...})` on it, since `send` is reserved. Java (`com.courier:courier-java`): `CourierOkHttpClient.fromEnv()`, then `client.send().message(params)` with `SendMessageParams.builder()`. The rest: [SDK libraries](https://www.courier.com/docs/sdk-libraries/sdks-overview).
 
-Method names and the complete list of the 23 SDK namespaces: **[sdk-reference.md](./references/sdk-reference.md)**. If an operation isn't in that namespace list, it isn't in the SDK; use MCP, the CLI, or REST.
+Method names and the complete list of the 24 SDK namespaces: **[sdk-reference.md](./references/sdk-reference.md)**. If an operation isn't in that namespace list, it isn't in the SDK; use MCP, the CLI, or REST.
 
 To write a profile, `client.profiles.create(id, { profile })` deep-merges; `profiles.update` is JSON Patch and `profiles.replace` wipes every field you omit ([sdk-reference.md](./references/sdk-reference.md)).
 
 ## Universal Rules
 
-- Use idempotency keys for sends where duplicates would be harmful (payments, security alerts, OTPs)
+- Use idempotency keys for sends where duplicates would be harmful (payments, security alerts, OTPs). Courier replays a stored `4xx` or `5xx` for the same key, so retry only connection errors, timeouts, `409` and `429`, starting at 60 seconds ([reliability.md](./references/guides/reliability.md#retry-logic))
 - Hold, delay or roll up notifications with Courier's delay, delivery window, digest or batch, not a queue in your app
 - Send one-time codes (OTPs) immediately, never through a batch, digest or delay, even when asked to. A late code has expired and locks the user out, so say so and send it on its own
 - Use E.164 format for phone numbers
 - Before a delete, archive or bulk send, name the environment the API key points to and confirm with the user that the data lives there
 - Only send to channels the user has asked for or that make sense for the use case. Don't blast every channel by default
 - For template sends, pass the Courier-generated `nt_...` ID or a template alias as `template`; treat IDs as opaque, workspace-specific values
-- Variables follow the template's scope: `{{data.order_id}}` under `scope: "strict"` (Design Studio), bare `{{order_id}}` in default scope (API-created without `scope`) and inline sends. The wrong form renders empty. Create templates with `scope: "strict"` ([templates.md](./references/guides/templates.md#variables))
+- Write every template variable with its root, `{{data.order_id}}`, `{{profile.email}}`. Templates read send data under `data.`, so a bare `{{order_id}}` renders empty. Inline `message.content` is the exception and reads data at the root ([templates.md](./references/guides/templates.md#variables))
 - Never put JSON or literal curly braces in inline `message.content`. Courier reads `{…}` in inline content as a variable, so a JSON string can render as `[Error]`. Put structured payloads in `message.data` as an object and keep `title` and `body` readable text, see the [before and after](./references/guides/templates.md#inline-vs-templated-sending)
 
 ## Debugging a Delivery Failure
@@ -128,7 +128,7 @@ When you need an API signature, SDK method, or feature not covered in these reso
 | Template CRUD, editing a template in place, publishing, versioning, rollback, verify rendered output | [templates.md](./references/guides/templates.md) |
 | **Templates as code**: manage templates from a repo, CI/CD, sync/drift detection, template aliases, promote between workspaces | [templates-as-code.md](./references/guides/templates-as-code.md) |
 | **Delivery metrics for a template**: sent/delivered/opened/clicked as a time series, dashboards, alerting on delivery rate | [metrics.md](./references/guides/metrics.md) |
-| Elemental content format, elements, control flow | [elemental.md](./references/guides/elemental.md) |
+| Elemental content format, elements, control flow, a subject that changes with the data | [elemental.md](./references/guides/elemental.md) |
 | **Translating a template**: add languages, sync with a translation tool (export strings, `putLocale`), how the recipient's locale is picked, Design Studio AI Translation, `.po` strings for `{{t}}` | [localization.md](./references/guides/localization.md) |
 | **See an email on real clients before sending**: Outlook, Gmail, Apple Mail, mobile, dark mode screenshots (Device Preview), an agent review loop | [device-preview.md](./references/guides/device-preview.md) |
 | Routing strategies (`rs_...`, provider priority) | [routing-strategies.md](./references/guides/routing-strategies.md) |
@@ -140,7 +140,7 @@ When you need an API signature, SDK method, or feature not covered in these reso
 | MCP setup, API server to operate, docs server to look things up | [mcp.md](./references/guides/mcp.md) |
 | **Reporting to Courier**: a bug, confusing behavior, or a feature request, from your agent or by hand (Feedback API, `submit_feedback`) | [feedback.md](./references/guides/feedback.md) |
 | Email: overrides, attachments, bounces, delivery tracking (SendGrid and SES stay at `SENT` without their webhooks), SMTP setup traps | [email.md](./references/channels/email.md) |
-| SMS: 10DLC rule, STOP opt-outs mirrored into preferences | [sms.md](./references/channels/sms.md) |
+| SMS: 10DLC rule, mirroring STOP opt-outs into preferences yourself | [sms.md](./references/channels/sms.md) |
 | Push: tokens, reaching every device (`routing_method: "all"`), FCM, Expo, web push, overrides | [push.md](./references/channels/push.md) |
 | Sending **to** the in-app inbox: the built-in `courier` provider, content, actions, inbox+push, Elemental for inbox, `UNROUTABLE` triage | [inbox.md](./references/channels/inbox.md) |
 | **Rendering** the inbox in your app: JWT auth, React / Vue / Angular / Web Components / React Native / iOS / Android / Flutter, read state, real-time | [inbox/rendering.md](./references/inbox/rendering.md) |
