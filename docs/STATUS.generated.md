@@ -1,7 +1,7 @@
 <!-- 自动生成,勿手改。运行: npm run status -->
 # 项目状态(自动快照)
 
-_生成于 2026-12-01 17:29 UTC · 分支 `main` · 工作区干净_
+_生成于 2026-12-02 22:49 UTC · 分支 `main` · 工作区干净_
 
 ## Catalog
 - **skill 总数:14649**
@@ -11,5 +11,5 @@ _生成于 2026-12-01 17:29 UTC · 分支 `main` · 工作区干净_
 
 ## 最近提交
 ```
-82b4312fa chore(code-search): advance sweep cursor [skip ci]
+a0e749e82 chore: refresh status snapshot [skip ci]
 ```
