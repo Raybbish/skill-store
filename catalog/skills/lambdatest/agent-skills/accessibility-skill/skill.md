@@ -7,15 +7,12 @@ description: >
   "a11y", "WCAG", "accessibility scan", "accessibility testing". Triggers on:
   "accessibility testing", "a11y scan", "WCAG compliance", "accessibility audit
   LambdaTest", "is my page accessible".
-languages:
-  - JavaScript
-  - TypeScript
-  - Java
-category: accessibility-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript, Java"
+  category: "accessibility-testing"
 ---
 
 # Accessibility Testing Skill
@@ -129,6 +126,7 @@ export LT_ACCESS_KEY="your-access-key"
 | Scan at a point | `driver.executeScript("lambda-accessibility-scan")` |
 | Scan every navigation | `accessibility.autoscan` = `true` (Selenium only) |
 | Read results in code | Accessibility MCP server (dashboard-only otherwise) |
+| Scan a live page without code | Paste the URL into the [website accessibility checker](https://www.testmuai.com/wcag-accessibility-checker/) (WCAG 2.2, ADA, Section 508) |
 | Dashboard | `https://accounts.lambdatest.com/dashboard` -> Accessibility |
 
 ## Deep Patterns
