@@ -55,9 +55,38 @@ the only honest input to an RTO, and it is invariably longer than assumed.
 Test the full-scale case at least annually. Restoring one file proves the mechanism; restoring the
 system proves the plan.
 
+## Sources
+
+`references/sources.md` in this skill lists the outside authorities that settle the questions
+here — what each one is authoritative for, and what you may do with it. Check them before
+answering on anything they cover, and cite what you used. Most are free to read and not free
+to reproduce; the use note on each is binding.
+
+## Tooling
+
+Backup platforms: Veeam, Rubrik, Cohesity, Commvault, Acronis, and similar.
+
+SaaS data is the gap people miss. Microsoft 365, Google Workspace, and Salesforce retain
+for a short window and no longer; Veeam, Druva, AvePoint, Keepit, and similar cover it.
+
+The tool is not the control. An untested restore is not a backup, whatever the console
+reports.
+
 ## Never
 
 - Report backup health from job success rather than tested restores.
 - Leave backups reachable with production credentials.
 - Set retention without reconciling legal obligation against deletion duty.
 - Quote an RTO you have not measured by actually restoring.
+
+<!-- BEGIN GENERATED: company-context -->
+## Company context
+
+Before answering, look for the company profile: the file `.headcount/company.md` in the working folder, or a document titled "Headcount company profile" in the conversation, the project's instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that `executive:company-onboarding` records them so they are not asked again.
+<!-- END GENERATED: company-context -->
+
+<!-- BEGIN GENERATED: handoff -->
+## Other departments
+
+A skill written as `department:skill` belongs to another department. Every department is part of this plugin, so that skill is already installed here as `headcount:skill`: use it rather than improvising that department's work. `references/departments.md` in this skill lists the departments it hands off to and their skills.
+<!-- END GENERATED: handoff -->

@@ -168,5 +168,5 @@ Before answering, look for the company profile: the file `.headcount/company.md`
 <!-- BEGIN GENERATED: handoff -->
 ## Other departments
 
-A skill written as `department:skill` belongs to another department, and each department installs separately. If the one a question belongs to is not installed, name the department that owns it and how to add it, and do not improvise its work. `references/departments.md` in this skill lists every other department, with the install step for Claude Code and for ChatGPT.
+A skill written as `department:skill` belongs to another department. Every department is part of this plugin, so that skill is already installed here as `headcount:skill`: use it rather than improvising that department's work. `references/departments.md` in this skill lists the departments it hands off to and their skills.
 <!-- END GENERATED: handoff -->

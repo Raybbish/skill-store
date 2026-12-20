@@ -82,9 +82,39 @@ sync. Retention settings are not backups, and the recycle bin is not a recovery 
 deliberately what needs independent protection under `it-operations:backup-and-recovery` rather
 than assuming the vendor's durability promise covers your mistakes.
 
+## Sources
+
+`references/sources.md` in this skill lists the outside authorities that settle the questions
+here — what each one is authoritative for, and what you may do with it. Check them before
+answering on anything they cover, and cite what you used. Most are free to read and not free
+to reproduce; the use note on each is binding.
+
+## Tooling
+
+Platforms: AWS, Microsoft Azure, Google Cloud, and similar.
+
+Infrastructure as code: Terraform, OpenTofu, Pulumi, Bicep, CloudFormation, and similar.
+
+Cost visibility: the native cost tools, or CloudZero, Vantage, Finout, and similar.
+Guardrails: AWS Control Tower, Azure Policy, Wiz, and similar.
+
+Console changes nobody can reproduce in code become the outage you cannot rebuild from.
+
 ## Never
 
 - Buy an application that cannot federate without recording the manual offboarding step.
 - Let a resource exist without an owner tag and a cost center.
 - Treat vendor retention settings as a backup.
 - Structure subscriptions around the current org chart.
+
+<!-- BEGIN GENERATED: company-context -->
+## Company context
+
+Before answering, look for the company profile: the file `.headcount/company.md` in the working folder, or a document titled "Headcount company profile" in the conversation, the project's instructions or files, or saved memory. Where there is one, answer for that company and do not ask for anything it already states. Where it conflicts with what the person says now, the person is right, and say that the profile looks out of date. Where there is none, carry on: ask only for the facts this question turns on, and mention once that `executive:company-onboarding` records them so they are not asked again.
+<!-- END GENERATED: company-context -->
+
+<!-- BEGIN GENERATED: handoff -->
+## Other departments
+
+A skill written as `department:skill` belongs to another department. Every department is part of this plugin, so that skill is already installed here as `headcount:skill`: use it rather than improvising that department's work. `references/departments.md` in this skill lists the departments it hands off to and their skills.
+<!-- END GENERATED: handoff -->
