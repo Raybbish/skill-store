@@ -67,5 +67,5 @@ Before answering, look for the company profile: the file `.headcount/company.md`
 <!-- BEGIN GENERATED: handoff -->
 ## Other departments
 
-A skill written as `department:skill` belongs to another department. Every department is part of this plugin, so that skill is already installed here as `headcount:skill`: use it rather than improvising that department's work. `references/departments.md` in this skill lists the departments it hands off to and their skills.
+A skill written as `department:skill` belongs to another department. Departments in this plugin are installed already, as `headcount-go-to-market:skill`: use that skill rather than improvising its work. A department in another Headcount plugin is one the person can add from the Claude plugin directory. `references/departments.md` in this skill says which is which.
 <!-- END GENERATED: handoff -->
