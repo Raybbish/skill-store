@@ -3,10 +3,10 @@ name: visualize
 description: Use Visualize when someone wants to see how something works, explore a what-if, compare changing inputs, or follow a process visually. Create an interactive offline model or a guided visual lesson for mechanisms, spatial relationships, algorithms, data flow and math. Use it for a requested visual map of a local JavaScript or TypeScript pull request or diff. Respect requests for plain text, Mermaid, raw SVG or another specific format. Skip simple fact lookups, image generation and UI styling.
 license: MIT
 metadata:
-  version: "4.1.0"
+  version: "5.0.0-beta"
 ---
 
-# Visualize Studio (`v4.1`) — Interactive & Studio + Evidence V2 + Local Code Review
+# Visualize Studio (`v5.0 beta`) — Interactive & Studio + Evidence V2 + Local Code Review
 
 For Claude Code, Codex and Antigravity. Use Node.js 24+ and Chrome or Chromium. Install dependencies once with `pnpm install` or `npm install`.
 
@@ -76,14 +76,14 @@ node <skill>/scripts/studio-review.mjs brief dist/<slug>.html --shots <folder>/s
 Dispatch **both** disjoint read-only verifiers in parallel with zero shared build context (prefer a distinct model family or `pro` tier: Claude Code `Agent`, Codex `spawn_agent` with `fork_turns="none"`, Antigravity `invoke_subagent` with `research` + `Model: "pro"`):
 - **Verifier 1 (Concept, Evidence & Physics Auditor):** inspects `model.mjs`, `STUDIO_CONFIG`, `evidence`, and `step0-light.png` / `mid-focus.png`. Derives real-world constraints first, audits source meaning/scope/counterexamples (`claimChecks`), checks every step (`stepChecks`) and reference case (`caseChecks`), and verifies 3D physical layout fidelity.
 - **Verifier 2 (Visual Design Director):** inspects **only** the 4 fresh PNGs (`step0-light.png`, `step0-dark.png`, `mid-focus.png`, `final-step.png`) — zero code bias.
-- **Fix loop:** Any `blockers[]` triggers targeted fix → final rebuild → fresh shots → both reviews (`max_rounds = 2`). Stop after round 2 if blockers remain, report them, and leave the lesson unreviewed.
+- **Fix loop:** Any `blockers[]` triggers targeted fix → final rebuild → fresh shots → both reviews (`max_rounds = 2`). If blockers remain after round 2, stop: give the user the lesson as an unreviewed draft, list the open blockers and ask whether to continue. Run another round only if they say yes. `verify` accepts a later round, with a note, once no blockers remain.
 
 ### 5. Seal Review Gate & Deliver
 Merge both passing verdicts into `<folder>/review.json` (`"reviewer": "independent"`) and run:
 ```sh
 node <skill>/scripts/studio-review.mjs verify dist/<slug>.html --review <folder>/review.json --shots <folder>/shots --model <folder>/model.mjs --evidence
 ```
-Set `evidence.domain` when a project benchmark applies. Only registered human reviewers ([trust/README.md](trust/README.md)) may sign public submissions; keep unsigned lessons local and labeled as drafts. Deliver the verified HTML, usage receipt, key assumptions, and Evidence panel note.
+Set `evidence.domain` when a project benchmark applies. Agents never sign a review or claim human approval. A Commons submission is published only after the maintainer reviews and merges it; signatures from registered human reviewers ([trust/README.md](trust/README.md)) are optional. Until then, label the lesson a draft. Deliver the verified HTML, usage receipt, key assumptions, and Evidence panel note.
 
 ### Publish to the Commons (`/visualize publish <slug>` only when requested)
 ```sh
