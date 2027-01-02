@@ -15,7 +15,7 @@ metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story"}}
 **按阶段与条件读取**（未到阶段或未命中条件不预加载）：
 - **Phase 1–2（选题、选包、写 `设定.md` 与 `小节大纲.md`）** → [references/short-plan.md](references/short-plan.md)
 - **Phase 4（写后自检、短篇去味、脚本验收与交付）** → [references/short-delivery.md](references/short-delivery.md)
-- 有 `对标/`/`拆文库/`/参考书 → [references/benchmark-recall.md](references/benchmark-recall.md)；管习惯 → [references/author-memory.md](references/author-memory.md)（完即停）；派助手 → [references/agent-calls.md](references/agent-calls.md)。
+- 有 `对标/`/`拆文库/`/参考书或查原型 → [references/benchmark-recall.md](references/benchmark-recall.md)；管习惯 → [references/author-memory.md](references/author-memory.md)（完即停）；派助手 → [references/agent-calls.md](references/agent-calls.md)。
 
 > 宿主派发：Claude `.claude/agents`（`subagent_type`）、OpenCode `.opencode/agents`（`subagent`）、Codex `.codex/agents` TOML（`agent_type`）、Antigravity `.agents/agents`（`invoke_subagent`）、ZCode 插件注册角色（`Agent`）；OpenClaw/Reasonix 或缺角色直接自写只说「这次我自己写」。`.story-deployed` 的 `agents_version` ≠ `agents_version: 51` 时照常派发，仅提示升 `/story-setup`（>51 先更仓）。有作者记忆写前跑 `node {skill 根}/scripts/author_memory_commit.js query --workspace {工作区} --book-root {项目目录} --kind prose_style --kind story_design [--genre {题材}] [--workflow 短篇]`（去味仅 `prose_style`），`lines` 作倾向，没装下的交稿原话告知。
 

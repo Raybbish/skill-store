@@ -14,8 +14,8 @@ metadata: {"openclaw":{"source":"https://github.com/zenstory-ai/oh-story"}}
 
 | 时刻 | 必读 | 条件满足才读 |
 |---|---|---|
-| 立项、定设定、出卷纲 | `references/flow-opening-plan.md` + 选定的主包 | 有对标：`references/benchmark-recall.md`；子代理：`references/agent-calls.md` |
-| 出细纲、补纲 | `references/flow-outline.md` + 选定的流派包 | 有对标：`references/benchmark-recall.md`；子代理：`references/agent-calls.md` |
+| 立项、定设定、出卷纲 | `references/flow-opening-plan.md` + 选定的主包 | 有对标/查原型：`references/benchmark-recall.md`；子代理：`references/agent-calls.md` |
+| 出细纲、补纲 | `references/flow-outline.md` + 选定的流派包 | 有对标/查原型：`references/benchmark-recall.md`；子代理：`references/agent-calls.md` |
 | 写一章、日更 | `references/flow-drafting.md` + 选定的流派包 | 降档不成立或取对标切片：`references/benchmark-recall.md`；子代理：`references/agent-calls.md`；首章初始化/追踪报错：`references/tracking-protocol.md` |
 | 大修、回炉 | `references/flow-revision.md` + `references/flow-drafting.md`「正文笔法与竖屏网感」+ 流派包 | 子代理：`references/agent-calls.md`；追踪报错：`references/tracking-protocol.md` |
 | 管理作者习惯 | `references/author-memory.md`（完成即停，不建书不写正文） | — |
